@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import LenisScroll from "@/components/LenisScroll";
+import ProjectsSection from "@/components/ProjectsSection";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
 
 const reveal = {
@@ -29,8 +30,9 @@ export default function Home() {
   });
 
   return (
-    <div className="flex flex-col items-center font-sans min-h-screen relative overflow-hidden">
+    <div className="flex flex-col items-center font-sans w-full">
       <LenisScroll />
+      <section className="relative flex flex-col items-center w-full min-h-screen overflow-hidden">
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -180,6 +182,9 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      </section>
+
+      <ProjectsSection />
     </div>
   );
 }

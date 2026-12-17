@@ -1,0 +1,106 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { motion, useInView } from "framer-motion";
+
+const projects = [
+  {
+    title: "Project One",
+    description:
+      "A minimal digital product and design system crafted for clarity and speed.",
+    technologies: "Next.js · TypeScript · Tailwind CSS",
+    duration: "4 Weeks",
+    image: "/backgrounds/main%20bg.png",
+    href: "/projects",
+  },
+  {
+    title: "Project Two",
+    description:
+      "Interactive web experience with tactile micro-interactions and fluid motion.",
+    technologies: "React · Framer Motion · GSAP",
+    duration: "6 Weeks",
+    image: "/backgrounds/main%20bg.png",
+    href: "/projects",
+  },
+  {
+    title: "Project Three",
+    description:
+      "End-to-end brand identity and production-ready component architecture.",
+    technologies: "Figma · Next.js · Radix UI",
+    duration: "3 Weeks",
+    image: "/backgrounds/main%20bg.png",
+    href: "/projects",
+  },
+];
+
+const CornerPlus = ({ className }: { className: string }) => (
+  <span
+    aria-hidden="true"
+    className={`absolute w-2.5 h-2.5 flex items-center justify-center pointer-events-none select-none z-10 ${className}`}
+  >
+    <span className="absolute w-full h-px bg-[#515151]" />
+    <span className="absolute h-full w-px bg-[#515151]" />
+  </span>
+);
+
+export default function ProjectsSection() {
+  const secondCardRef = useRef<HTMLAnchorElement>(null);
+  const isSecondCardInView = useInView(secondCardRef, { amount: 0.2 });
+
+  return (
+    <section id="projects" className="w-full max-w-[820px] mx-auto px-6 py-24">
+      <div className="mb-10 w-full">
+        <h2 className="flex items-center justify-center w-full text-4xl font-light font-[Ephesis] text-black">
+          <span className="shrink-0">Selected</span>
+          <motion.span
+            aria-hidden="true"
+            initial={{ flexGrow: 0 }}
+            animate={{ flexGrow: isSecondCardInView ? 1 : 0 }}
+            transition={{ type: "spring", stiffness: 90, damping: 18, mass: 1 }}
+            className="h-px bg-black mx-3 min-w-[12px]"
+          />
+          <span className="shrink-0">Projects</span>
+        </h2>
+      </div>
+      <div className="flex flex-col gap-6">
+        {projects.map((project, index) => (
+          <a
+            key={project.title}
+            ref={index === 1 ? secondCardRef : undefined}
+            href={project.href}
+            className="group relative flex flex-col md:flex-row items-stretch justify-between min-h-[280px] bg-[#EDEDED] border border-solid border-[#B2B2B2] transition-colors hover:bg-[#E4E4E4]"
+          >
+            <CornerPlus className="top-0 left-0 -translate-x-1/2 -translate-y-1/2" />
+            <CornerPlus className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />
+            <CornerPlus className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
+            <CornerPlus className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
+            <div className="flex flex-col justify-between p-8 md:w-[55%]">
+              <div>
+                <h3 className="text-2xl font-light font-sans text-black group-hover:underline">
+                  {project.title}
+                </h3>
+                <p className="mt-3 text-sm font-light font-[Albert_Sans] text-[#797979] leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+              <div className="mt-8 flex items-center justify-between gap-4 text-xs font-light font-[Albert_Sans] text-[#828282]">
+                <span>{project.technologies}</span>
+                <span className="shrink-0">{project.duration}</span>
+              </div>
+            </div>
+            <div className="relative w-full md:w-[45%] min-h-[280px] border-t md:border-t-0 md:border-l border-solid border-[#B2B2B2] overflow-hidden">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 370px"
+              />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

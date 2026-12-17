@@ -34,6 +34,8 @@ const projects = [
   },
 ];
 
+const cardColors = ["#9347FF", "#FB5607", "#C2F142", "#FF5555"];
+
 const CornerPlus = ({ className }: { className: string }) => (
   <span
     aria-hidden="true"
@@ -121,6 +123,7 @@ export default function ProjectsSection() {
             key={project.title}
             ref={index === 1 ? secondCardRef : undefined}
             href={project.href}
+            data-cursor-color={cardColors[index % cardColors.length]}
             className="group relative flex flex-col md:flex-row items-stretch justify-between min-h-[280px] bg-[#EDEDED] border border-solid border-[#B2B2B2] transition-colors hover:bg-[#E4E4E4]"
           >
             <CornerPlus className="top-0 left-0 -translate-x-1/2 -translate-y-1/2" />

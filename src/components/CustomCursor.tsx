@@ -13,6 +13,7 @@ export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
+  const [badgeColor, setBadgeColor] = useState<string | null>(null);
 
   const cursorRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -54,6 +55,9 @@ export default function CustomCursor() {
       }
 
       const target = e.target as HTMLElement | null;
+      const colorCard = target?.closest("[data-cursor-color]") as HTMLElement | null;
+      setBadgeColor(colorCard ? colorCard.getAttribute("data-cursor-color") : null);
+
       const isInteractive = Boolean(
         target?.closest(
           'a, button, [role="button"], input, textarea, select, .cursor-pointer, .cursor-crosshair'
@@ -127,10 +131,32 @@ export default function CustomCursor() {
       />
       <div
         ref={cursorRef}
-        className={`fixed top-0 left-0 pointer-events-none z-[10000] rounded-full border border-black/80 bg-black/15 transition-[width,height,opacity,background-color] duration-200 ease-out ${
+        style={
+          badgeColor
+            ? {
+                backgroundColor: badgeColor,
+                color: badgeColor === "#C2F142" ? "#000000" : "#FFFFFF",
+              }
+            : undefined
+        }
+        className={`fixed top-0 left-0 pointer-events-none z-[10000] flex items-center justify-center overflow-hidden transition-[width,height,border-radius,opacity,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           visible ? "opacity-100" : "opacity-0"
-        } ${hovering ? "w-7 h-7 bg-black/10" : "w-3 h-3"}`}
-      />
+        } ${
+          badgeColor
+            ? "w-16 h-8 rounded-none border border-transparent text-xs font-sans font-medium tracking-wide shadow-sm"
+            : hovering
+            ? "w-7 h-7 rounded-[14px] border border-black/80 bg-black/10"
+            : "w-3 h-3 rounded-[14px] border border-black/80 bg-black/15"
+        }`}
+      >
+        <span
+          className={`transition-opacity duration-200 ${
+            badgeColor ? "opacity-100 delay-75" : "opacity-0"
+          }`}
+        >
+          View
+        </span>
+      </div>
     </>
   );
 }

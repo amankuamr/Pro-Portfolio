@@ -5,6 +5,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import LenisScroll from "@/components/LenisScroll";
 import ProjectsSection from "@/components/ProjectsSection";
+import HalftoneRevealLogo from "@/components/HalftoneRevealLogo";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
 
 const reveal = {
@@ -75,13 +76,7 @@ export default function Home() {
         variants={reveal}
         className="relative z-10 mt-24"
       >
-        <Image
-          src="/logo/logoout.png"
-          alt="Outlined Logo"
-          width={60}
-          height={24}
-          priority
-        />
+        <HalftoneRevealLogo />
       </motion.div>
       <motion.h1
         initial="hidden"

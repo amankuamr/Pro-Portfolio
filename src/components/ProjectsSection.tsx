@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 
 const projects = [
   {
@@ -45,11 +45,63 @@ const CornerPlus = ({ className }: { className: string }) => (
 );
 
 export default function ProjectsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const secondCardRef = useRef<HTMLAnchorElement>(null);
   const isSecondCardInView = useInView(secondCardRef, { amount: 0.2 });
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const yLeft1 = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+  const yRight = useTransform(scrollYProgress, [0, 1], [-140, 140]);
+  const yLeft2 = useTransform(scrollYProgress, [0, 1], [-90, 110]);
+
   return (
-    <section id="projects" className="w-full max-w-[820px] mx-auto px-6 py-24">
+    <section
+      ref={sectionRef}
+      id="projects"
+      className="relative w-full overflow-hidden py-24"
+    >
+      <motion.div
+        style={{ y: yLeft1 }}
+        className="absolute top-10 left-0 z-0 pointer-events-none opacity-60"
+      >
+        <Image
+          src="/elements/sideimg.png"
+          alt=""
+          width={320}
+          height={320}
+          className="w-44 md:w-56 h-auto object-contain"
+        />
+      </motion.div>
+      <motion.div
+        style={{ y: yRight }}
+        className="absolute top-[380px] right-0 z-0 pointer-events-none opacity-60"
+      >
+        <Image
+          src="/elements/sideimg.png"
+          alt=""
+          width={320}
+          height={320}
+          className="w-44 md:w-56 h-auto object-contain -scale-x-100"
+        />
+      </motion.div>
+      <motion.div
+        style={{ y: yLeft2 }}
+        className="absolute top-[740px] left-0 z-0 pointer-events-none opacity-60"
+      >
+        <Image
+          src="/elements/sideimg.png"
+          alt=""
+          width={320}
+          height={320}
+          className="w-44 md:w-56 h-auto object-contain"
+        />
+      </motion.div>
+
+      <div className="relative z-10 w-full max-w-[820px] mx-auto px-6">
       <div className="mb-10 w-full">
         <h2 className="flex items-center justify-center w-full text-4xl font-light font-[Ephesis] text-black">
           <span className="shrink-0">Selected</span>
@@ -100,6 +152,7 @@ export default function ProjectsSection() {
             </div>
           </a>
         ))}
+      </div>
       </div>
     </section>
   );

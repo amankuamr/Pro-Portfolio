@@ -10,7 +10,6 @@ interface TrailPoint {
 }
 
 export default function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [badgeColor, setBadgeColor] = useState<string | null>(null);
@@ -22,13 +21,7 @@ export default function CustomCursor() {
   const hueRef = useRef(0);
 
   useEffect(() => {
-    if (window.matchMedia("(pointer: fine)").matches) {
-      setEnabled(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!enabled) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
     const canvas = canvasRef.current;
     const resize = () => {
@@ -119,9 +112,7 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("mouseenter", onMouseEnter);
     };
-  }, [enabled]);
-
-  if (!enabled) return null;
+  }, []);
 
   return (
     <>

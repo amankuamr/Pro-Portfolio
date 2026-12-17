@@ -32,66 +32,16 @@ export default function HalftoneRevealLogo({
   const revealRadius = 64;
 
   useEffect(() => {
+    const state = stateRef.current;
     const img = new window.Image();
     img.src = revealSrc;
     img.onload = () => {
       imgRef.current = img;
     };
 
-    const render = () => {
-      const state = stateRef.current;
-      const target = state.hovered ? 1 : 0;
-      state.progress += (target - state.progress) * 0.14;
-
-      const canvas = canvasRef.current;
-      const loadedImg = imgRef.current;
-      if (canvas && loadedImg) {
-        const ctx = canvas.getContext("2d");
-        if (ctx) {
-          ctx.clearRect(0, 0, canvasSize, canvasSize);
-
-          if (state.progress > 0.01) {
-            ctx.save();
-            ctx.fillStyle = "#000";
-            for (let gx = gridSize / 2; gx < canvasSize; gx += gridSize) {
-              for (let gy = gridSize / 2; gy < canvasSize; gy += gridSize) {
-                const dx = gx - state.x;
-                const dy = gy - state.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < revealRadius) {
-                  const falloff = 1 - dist / revealRadius;
-                  const dotRadius = (gridSize * 0.65) * falloff * state.progress;
-                  if (dotRadius > 0.15) {
-                    ctx.beginPath();
-                    ctx.arc(gx, gy, dotRadius, 0, Math.PI * 2);
-                    ctx.fill();
-                  }
-                }
-              }
-            }
-
-            ctx.globalCompositeOperation = "source-in";
-            const imgAspect = loadedImg.width / loadedImg.height;
-            const drawW = imgAspect >= 1 ? canvasSize * imgAspect : canvasSize;
-            const drawH = imgAspect >= 1 ? canvasSize : canvasSize / imgAspect;
-            const drawX = (canvasSize - drawW) / 2;
-            const drawY = (canvasSize - drawH) / 2;
-            ctx.drawImage(loadedImg, drawX, drawY, drawW, drawH);
-            ctx.restore();
-          }
-        }
-      }
-
-      if (state.hovered || state.progress > 0.01) {
-        state.rafId = requestAnimationFrame(render);
-      } else {
-        state.rafId = 0;
-      }
-    };
-
     return () => {
-      if (stateRef.current.rafId) {
-        cancelAnimationFrame(stateRef.current.rafId);
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
       }
     };
   }, [revealSrc]);

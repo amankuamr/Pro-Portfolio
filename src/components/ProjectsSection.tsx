@@ -73,7 +73,7 @@ export default function ProjectsSection() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative w-full overflow-hidden py-24"
+      className="relative w-full overflow-hidden pt-24 pb-0"
     >
       <motion.div
         style={{ y: yLeft1 }}
@@ -126,7 +126,15 @@ export default function ProjectsSection() {
           <span className="shrink-0">Projects</span>
         </h2>
       </div>
-      <div className="flex flex-col gap-12">
+      <div className="relative flex flex-col gap-12">
+        <div
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 left-0 w-px bg-[#B2B2B2]/70 z-0 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 right-0 w-px bg-[#B2B2B2]/70 z-0 pointer-events-none"
+        />
         {projects.map((project, index) => (
           <a
             key={project.title}
@@ -164,6 +172,20 @@ export default function ProjectsSection() {
             </div>
           </a>
         ))}
+        <div className="absolute inset-0 pointer-events-none">
+          {projects.map((_, i) => {
+            if (i < projects.length - 1) {
+              const color = cardColors[i];
+              return (
+                <div
+                  key={i}
+                  className={`absolute top-1/2 left-[${i * 20.75}%] w-px h-[360px] bg-${color} opacity-50 transform -rotate-45`}
+                />
+              );
+            }
+            return null;
+          })}
+        </div>
       </div>
       </div>
     </section>

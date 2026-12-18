@@ -5,6 +5,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import LenisScroll from "@/components/LenisScroll";
 import ProjectsSection from "@/components/ProjectsSection";
+import AboutSection from "@/components/AboutSection";
 import HalftoneRevealLogo from "@/components/HalftoneRevealLogo";
 import HalftoneStreetArt from "@/components/HalftoneStreetArt";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
@@ -181,6 +182,23 @@ export default function Home() {
       </section>
 
       <ProjectsSection />
+
+      {/* Placeholder rectangle section */}
+      <section className="w-full max-w-[820px] mx-auto px-6">
+        <div className="relative py-16">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-0 w-px bg-[#B2B2B2]/70 pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 right-0 w-px bg-[#B2B2B2]/70 pointer-events-none"
+          />
+          <div className="h-40 border border-dashed border-[#B2B2B2]/60 bg-[#EDEDED]/40" />
+        </div>
+      </section>
+
+      <AboutSection />
     </div>
   );
 }

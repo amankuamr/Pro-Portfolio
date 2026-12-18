@@ -6,29 +6,38 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 
 const projects = [
   {
-    title: "Project One",
+    title: "Portfolio Redesign",
     description:
-      "A minimal digital product and design system crafted for clarity and speed.",
-    technologies: "Next.js · TypeScript · Tailwind CSS",
-    duration: "4 Weeks",
-    image: "/backgrounds/main%20bg.png",
-    href: "/projects",
-  },
-  {
-    title: "Project Two",
-    description:
-      "Interactive web experience with tactile micro-interactions and fluid motion.",
-    technologies: "React · Framer Motion · GSAP",
+      "A complete personal portfolio website with animated transitions, dark mode, and responsive design built with Next.js and Framer Motion.",
+    technologies: "Next.js · TypeScript · Framer Motion",
     duration: "6 Weeks",
     image: "/backgrounds/main%20bg.png",
     href: "/projects",
   },
   {
-    title: "Project Three",
+    title: "Task Management App",
     description:
-      "End-to-end brand identity and production-ready component architecture.",
-    technologies: "Figma · Next.js · Radix UI",
-    duration: "3 Weeks",
+      "A collaborative task board with drag-and-drop functionality, real-time updates, and role-based access control using React and Socket.io.",
+    technologies: "React · Socket.io · Tailwind CSS",
+    duration: "8 Weeks",
+    image: "/backgrounds/main%20bg.png",
+    href: "/projects",
+  },
+  {
+    title: "E-commerce Dashboard",
+    description:
+      "An analytics dashboard for tracking sales, inventory, and customer behavior with interactive charts and data visualization using Next.js and D3.",
+    technologies: "Next.js · D3.js · Tailwind CSS",
+    duration: "10 Weeks",
+    image: "/backgrounds/main%20bg.png",
+    href: "/projects",
+  },
+  {
+    title: "Weather App",
+    description:
+      "A real-time weather dashboard with geolocation, 5-day forecast, and interactive charts built with React and OpenWeather API.",
+    technologies: "React · OpenWeather API · Chart.js",
+    duration: "4 Weeks",
     image: "/backgrounds/main%20bg.png",
     href: "/projects",
   },
@@ -117,7 +126,7 @@ export default function ProjectsSection() {
           <span className="shrink-0">Projects</span>
         </h2>
       </div>
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-12">
         {projects.map((project, index) => (
           <a
             key={project.title}
@@ -130,9 +139,9 @@ export default function ProjectsSection() {
             <CornerPlus className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />
             <CornerPlus className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
             <CornerPlus className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
-            <div className="flex flex-col justify-between p-8 md:w-[55%]">
+            <div className="flex flex-col justify-between p-8 md:w-[45%]">
               <div>
-                <h3 className="text-2xl font-light font-sans text-black group-hover:underline">
+                <h3 className="text-2xl font-light font-sans text-black">
                   {project.title}
                 </h3>
                 <p className="mt-3 text-sm font-light font-[Albert_Sans] text-[#797979] leading-relaxed">

@@ -7,7 +7,9 @@ import LenisScroll from "@/components/LenisScroll";
 import ProjectsSection from "@/components/ProjectsSection";
 import AboutSection from "@/components/AboutSection";
 import PhotographySection from "@/components/PhotographySection";
+import Footer from "@/components/Footer";
 import Antigravity from "@/components/Antigravity";
+import ScrollVelocity from "@/components/ScrollVelocity";
 import HalftoneRevealLogo from "@/components/HalftoneRevealLogo";
 import HalftoneStreetArt from "@/components/HalftoneStreetArt";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
@@ -234,7 +236,30 @@ export default function Home() {
           />
         </div>
         <AboutSection />
+
+        <ScrollVelocity
+          texts={["React Bits", "Scroll Down"]}
+          velocity={100}
+          skewWithVelocity={1}
+          scaleWithVelocity={0}
+          draggable
+          fontSize={80}
+          fontWeight={700}
+          color="#ffffff"
+          className="custom-scroll-text"
+          numCopies={6}
+          damping={50}
+          stiffness={400}
+          separator=""
+          fadeEdges={false}
+          outlineAlternate={false}
+          gap={0}
+          pauseOnHover={false}
+        />
+
         <PhotographySection />
+
+        <Footer />
       </div>
     </div>
   );

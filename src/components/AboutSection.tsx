@@ -287,7 +287,20 @@ export default function AboutSection() {
             {/* Row 3: 2 boxes */}
             <div className="grid grid-cols-2 gap-2.5">
               <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
-              <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
+              <motion.div
+                style={{ backgroundColor: cellBg, borderColor: cellBorder }}
+                className="border border-solid relative overflow-hidden"
+              >
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover"
+                  src="/anban.mp4"
+                  aria-label="About video"
+                />
+              </motion.div>
             </div>
           </div>
         </div>

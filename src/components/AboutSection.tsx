@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import HalftoneReveal from "@/components/HalftoneReveal";
+import Antigravity from "@/components/Antigravity";
 
 const CornerPlus = ({ className }: { className: string }) => (
   <span
@@ -102,6 +103,40 @@ export default function AboutSection() {
         aria-hidden="true"
         className="fixed inset-0 z-0 pointer-events-none"
       />
+
+      {/* Antigravity particle field scoped vertically to About section, full viewport width */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-screen z-[1] pointer-events-none"
+      >
+        <Antigravity
+          colors={["#2C64ED", "#F84240", "#FFD200"]}
+          colorMode="flow"
+          count={1000}
+          magnetRadius={18}
+          ringRadius={16}
+          particleSize={1}
+          autoAnimate
+          clickRipple
+          colorSpeed={0.05}
+          particleShape="capsule"
+          particleVariance={0.3}
+          fieldMode="repel"
+          fieldStrength={10}
+          waveAmplitude={1}
+          waveCount={3}
+          waveSpeed={0.4}
+          rotationSpeed={0}
+          pulseSpeed={3}
+          depthFactor={0.25}
+          ambient={0.12}
+          lerpSpeed={0.05}
+          clickBurst={false}
+          interactive
+          intro
+          lightMode={false}
+        />
+      </div>
 
       {/* Extended connecting lines from above + heading inside the lines */}
       <div className="relative z-10 pt-24 pb-10 px-6 w-full">

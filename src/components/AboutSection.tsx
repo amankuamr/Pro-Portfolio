@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import HalftoneReveal from "@/components/HalftoneReveal";
 
@@ -11,45 +11,132 @@ const CornerPlus = ({ className }: { className: string }) => (
     aria-hidden="true"
     className={`absolute w-2.5 h-2.5 flex items-center justify-center pointer-events-none select-none z-10 ${className}`}
   >
-    <span className="absolute w-full h-px bg-[#515151]" />
-    <span className="absolute h-full w-px bg-[#515151]" />
+    <span className="absolute w-full h-px bg-[#71717A]" />
+    <span className="absolute h-full w-px bg-[#71717A]" />
   </span>
 );
 
 export default function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const isBoxInView = useInView(boxRef, { amount: 0.2 });
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: boxRef,
+    offset: ["start 90%", "start 45%"],
+  });
+
+  useEffect(() => {
+    const draw = (progress: number) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+      if (progress <= 0.001) return;
+      if (progress >= 0.99) {
+        ctx.fillStyle = "#0E0E10";
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      const cx = w / 2;
+      const cy = h;
+      const band = 140;
+      const maxR = Math.hypot(cx, h) + band + 80;
+      const currentR = progress * maxR;
+      const grid = 10;
+
+      ctx.fillStyle = "#0E0E10";
+      for (let gx = grid / 2; gx < w + grid; gx += grid) {
+        for (let gy = grid / 2; gy < h + grid; gy += grid) {
+          const dist = Math.hypot(gx - cx, gy - cy);
+          if (dist < currentR) {
+            const t = Math.min(1, (currentR - dist) / band);
+            const r = grid * 0.75 * t;
+            if (r > 0.3) {
+              ctx.beginPath();
+              ctx.arc(gx, gy, r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+    };
+
+    draw(scrollYProgress.get());
+    const unsub = scrollYProgress.on("change", draw);
+    const onResize = () => draw(scrollYProgress.get());
+    window.addEventListener("resize", onResize);
+    return () => {
+      unsub();
+      window.removeEventListener("resize", onResize);
+    };
+  }, [scrollYProgress]);
+  const headingColor = useTransform(scrollYProgress, [0, 0.5], ["#000000", "#FFFFFF"]);
+  const lineBg = useTransform(scrollYProgress, [0, 0.5], ["rgba(178, 178, 178, 0.7)", "#2E2E32"]);
+  const boxBg = useTransform(scrollYProgress, [0, 0.6], ["#EDEDED", "#161618"]);
+  const boxBorder = useTransform(scrollYProgress, [0, 0.6], ["#B2B2B2", "#2E2E32"]);
+  const cellBg = useTransform(scrollYProgress, [0, 0.6], ["#DCDCDC", "#1F1F23"]);
+  const cellBorder = useTransform(scrollYProgress, [0, 0.6], ["#C6C6C6", "#2E2E32"]);
+  const subTextColor = useTransform(scrollYProgress, [0, 0.6], ["#797979", "#A1A1AA"]);
+
   return (
-    <section id="about" className="w-full max-w-[820px] mx-auto px-6 pb-32">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative w-full max-w-[820px] mx-auto px-6 pb-32"
+    >
+      {/* Scroll-driven halftone dot dark-theme reveal from bottom */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none"
+      />
+
       {/* Extended connecting lines from above + heading inside the lines */}
-      <div className="relative pt-24 pb-10 px-6 w-full">
-        <div
+      <div className="relative z-10 pt-24 pb-10 px-6 w-full">
+        <motion.div
           aria-hidden="true"
-          className="absolute top-0 bottom-0 left-0 w-px bg-[#B2B2B2]/70 pointer-events-none"
+          style={{ backgroundColor: lineBg }}
+          className="absolute top-0 bottom-0 left-0 w-px pointer-events-none"
         />
-        <div
+        <motion.div
           aria-hidden="true"
-          className="absolute top-0 bottom-0 right-0 w-px bg-[#B2B2B2]/70 pointer-events-none"
+          style={{ backgroundColor: lineBg }}
+          className="absolute top-0 bottom-0 right-0 w-px pointer-events-none"
         />
-        <h2 className="relative z-10 flex items-center justify-center w-full text-4xl font-light font-[Ephesis] text-black">
+        <motion.h2
+          style={{ color: headingColor }}
+          className="relative z-10 flex items-center justify-center w-full text-4xl font-light font-[Ephesis]"
+        >
           <span className="shrink-0">About</span>
           <motion.span
             aria-hidden="true"
             initial={{ flexGrow: 0 }}
             animate={{ flexGrow: isBoxInView ? 1 : 0 }}
             transition={{ type: "spring", stiffness: 90, damping: 18, mass: 1 }}
-            className="h-px bg-black mx-3 min-w-[12px]"
+            style={{ backgroundColor: headingColor }}
+            className="h-px mx-3 min-w-[12px]"
           />
           <span className="shrink-0">Me</span>
-        </h2>
+        </motion.h2>
       </div>
 
       {/* About Me rectangle box */}
-      <div
+      <motion.div
         ref={boxRef}
-        className="relative bg-[#EDEDED] border border-solid border-[#B2B2B2] p-3"
+        style={{ backgroundColor: boxBg, borderColor: boxBorder }}
+        className="relative z-10 border border-solid p-3"
       >
         <CornerPlus className="top-0 left-0 -translate-x-1/2 -translate-y-1/2" />
         <CornerPlus className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />
@@ -153,33 +240,33 @@ export default function AboutSection() {
 
             {/* Row 2: Wide box + 2x2 square grid */}
             <div className="flex gap-2.5">
-              <div className="flex-1 bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
+              <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="flex-1 border border-solid" />
               <div className="aspect-square h-full grid grid-cols-2 grid-rows-2 gap-1.5 shrink-0">
-                <div className="bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
-                <div className="bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
-                <div className="bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
-                <div className="bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
+                <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
+                <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
+                <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
+                <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
               </div>
             </div>
 
             {/* Row 3: 2 boxes */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
-              <div className="bg-[#DCDCDC] border border-solid border-[#C6C6C6]" />
+              <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
+              <motion.div style={{ backgroundColor: cellBg, borderColor: cellBorder }} className="border border-solid" />
             </div>
           </div>
         </div>
 
         {/* Bottom footer row */}
         <div className="mt-4 pt-1 flex items-center justify-between gap-4">
-          <span className="text-sm font-light font-sans text-black">
+          <motion.span style={{ color: headingColor }} className="text-sm font-light font-sans">
             A Little about me
-          </span>
-          <p className="text-xs font-light font-[Albert_Sans] text-[#797979] max-w-[260px] text-right leading-relaxed">
+          </motion.span>
+          <motion.p style={{ color: subTextColor }} className="text-xs font-light font-[Albert_Sans] max-w-[260px] text-right leading-relaxed">
             Logo, brand system and web visuals for a design and development agency.
-          </p>
+          </motion.p>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

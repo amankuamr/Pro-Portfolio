@@ -7,7 +7,7 @@ import { Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import HalftoneReveal from "@/components/HalftoneReveal";
 import Antigravity from "@/components/Antigravity";
 
-const CornerPlus = ({ className }: { className: string }) => (
+export const CornerPlus = ({ className }: { className: string }) => (
   <span
     aria-hidden="true"
     className={`absolute w-2.5 h-2.5 flex items-center justify-center pointer-events-none select-none z-10 ${className}`}

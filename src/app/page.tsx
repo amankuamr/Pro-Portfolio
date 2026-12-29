@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import LenisScroll from "@/components/LenisScroll";
 import ProjectsSection from "@/components/ProjectsSection";
 import AboutSection from "@/components/AboutSection";
+import PhotographySection from "@/components/PhotographySection";
 import HalftoneRevealLogo from "@/components/HalftoneRevealLogo";
 import HalftoneStreetArt from "@/components/HalftoneStreetArt";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
@@ -199,6 +200,8 @@ export default function Home() {
       </section>
 
       <AboutSection />
+
+      <PhotographySection />
     </div>
   );
 }

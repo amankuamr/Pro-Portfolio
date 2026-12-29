@@ -67,6 +67,18 @@ export default function PhotographySection() {
           radius={0}
           orientation="horizontal"
         />
+
+        <div className="mt-4 pt-1 flex items-center justify-between gap-4">
+          <motion.span style={{ color: "#FFFFFF" }} className="text-sm font-light font-sans">
+            Selected photography work
+          </motion.span>
+          <a
+            href="/projects"
+            className="relative z-10 px-8 py-2 bg-[#2E2E32] border border-solid border-[#525252] text-white text-sm font-light font-sans hover:bg-[#3F3F46] transition-colors"
+          >
+            View all images
+          </a>
+        </div>
       </motion.div>
     </section>
   );

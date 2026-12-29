@@ -64,7 +64,7 @@ export default function PhotographySection() {
           stagger={0.06}
           height={460}
           gap={10}
-          radius={16}
+          radius={0}
           orientation="horizontal"
         />
       </motion.div>

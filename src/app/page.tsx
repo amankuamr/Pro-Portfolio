@@ -7,6 +7,7 @@ import LenisScroll from "@/components/LenisScroll";
 import ProjectsSection from "@/components/ProjectsSection";
 import AboutSection from "@/components/AboutSection";
 import PhotographySection from "@/components/PhotographySection";
+import Antigravity from "@/components/Antigravity";
 import HalftoneRevealLogo from "@/components/HalftoneRevealLogo";
 import HalftoneStreetArt from "@/components/HalftoneStreetArt";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
@@ -199,9 +200,42 @@ export default function Home() {
         </div>
       </section>
 
-      <AboutSection />
-
-      <PhotographySection />
+      <div className="relative w-full">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 w-screen z-[1] pointer-events-none"
+        >
+          <Antigravity
+            colors={["#2C64ED", "#F84240", "#FFD200"]}
+            colorMode="flow"
+            count={1000}
+            magnetRadius={18}
+            ringRadius={16}
+            particleSize={1}
+            autoAnimate
+            clickRipple
+            colorSpeed={0.05}
+            particleShape="capsule"
+            particleVariance={0.3}
+            fieldMode="repel"
+            fieldStrength={10}
+            waveAmplitude={1}
+            waveCount={3}
+            waveSpeed={0.4}
+            rotationSpeed={0}
+            pulseSpeed={3}
+            depthFactor={0.25}
+            ambient={0.12}
+            lerpSpeed={0.05}
+            clickBurst={false}
+            interactive
+            intro
+            lightMode={false}
+          />
+        </div>
+        <AboutSection />
+        <PhotographySection />
+      </div>
     </div>
   );
 }

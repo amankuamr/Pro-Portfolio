@@ -471,7 +471,6 @@ const HalftoneReveal = ({
     intro
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -881,6 +880,7 @@ const HalftoneReveal = ({
   }, [src]);
 
   useEffect(() => {
+    settingsRef.current = settings;
     wakeRef.current?.();
   });
 

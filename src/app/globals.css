@@ -14,8 +14,13 @@ body,
 }
 
 html {
+  overflow-x: clip;
   scrollbar-width: thin;
   scrollbar-color: rgba(121, 121, 121, 0.25) transparent;
+}
+
+body {
+  overflow-x: clip;
 }
 
 ::-webkit-scrollbar {

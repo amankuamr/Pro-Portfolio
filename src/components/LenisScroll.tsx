@@ -14,11 +14,16 @@ export const useLenis = () => useContext(LenisContext);
 export default function LenisScroll({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  const isInitialized = useRef(false);
+  const rafId = useRef<number | null>(null);
 
   useEffect(() => {
-    if (isInitialized.current) return;
-    isInitialized.current = true;
+    // Clean up any existing instance
+    if (lenisRef.current) {
+      lenisRef.current.destroy();
+    }
+    if (rafId.current) {
+      cancelAnimationFrame(rafId.current);
+    }
 
     if (!window.location.hash) {
       window.history.scrollRestoration = "manual";
@@ -41,12 +46,15 @@ export default function LenisScroll({ children }: { children: React.ReactNode })
 
     function raf(time: number) {
       lenisInstance.raf(time);
-      requestAnimationFrame(raf);
+      rafId.current = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    rafId.current = requestAnimationFrame(raf);
 
     return () => {
+      if (rafId.current) {
+        cancelAnimationFrame(rafId.current);
+      }
       lenisInstance.destroy();
     };
   }, []);

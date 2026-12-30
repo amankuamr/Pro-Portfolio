@@ -237,6 +237,17 @@ export default function Home() {
         </div>
         <AboutSection />
 
+        <div className="relative z-10 mt-2 mb-2 w-full">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[0.25px] bg-[#B2B2B2] pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 right-0 h-[0.25px] bg-[#B2B2B2] pointer-events-none"
+          />
+        </div>
+
         <ScrollVelocity
           texts={["React Bits", "Scroll Down"]}
           velocity={100}
@@ -256,6 +267,17 @@ export default function Home() {
           gap={0}
           pauseOnHover={false}
         />
+
+        <div className="relative z-10 mt-2 mb-2 w-full">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 right-0 h-[0.25px] bg-[#B2B2B2] pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 right-0 h-[0.25px] bg-[#B2B2B2] pointer-events-none"
+          />
+        </div>
 
         <PhotographySection />
 

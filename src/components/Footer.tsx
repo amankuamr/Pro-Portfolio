@@ -116,7 +116,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="absolute bottom-0 left-0 right-0 h-[480px] w-full flex items-center justify-center pb-0 flex-shrink-0">
+          <div className="absolute -bottom-48 left-0 right-0 h-[480px] w-full flex items-end justify-center pb-0 flex-shrink-0">
             <TechText
               text="AMAN PRO"
               fontWeight={600}

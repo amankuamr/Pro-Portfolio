@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import ScrollVelocity from "@/components/ScrollVelocity";
 import HalftoneRevealLogo from "@/components/HalftoneRevealLogo";
 import HalftoneStreetArt from "@/components/HalftoneStreetArt";
+import LoadingScreen from "@/components/LoadingScreen";
 import { motion, useAnimationFrame, useMotionValue, useTransform } from "framer-motion";
 
 const reveal = {
@@ -23,6 +24,7 @@ const reveal = {
 };
 
 export default function Home() {
+  const [loadingComplete, setLoadingComplete] = useState(false);
   const baseX = useMotionValue(0);
   const isHovered = useRef(false);
   const x = useTransform(baseX, (v) => `${v}%`);
@@ -33,6 +35,12 @@ export default function Home() {
     if (next <= -50) next += 50;
     baseX.set(next);
   });
+
+  if (!loadingComplete) {
+    return (
+      <LoadingScreen onComplete={() => setLoadingComplete(true)} />
+    );
+  }
 
   return (
     <div className="flex flex-col items-center font-sans w-full">

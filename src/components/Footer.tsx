@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import TechText from "@/components/TechText";
 
 export default function Footer() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -102,6 +103,37 @@ export default function Footer() {
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-[480px] w-full flex items-center justify-center pb-2">
+          <TechText
+            text="AMAN PRO"
+            fontWeight={600}
+            fontSize={150}
+            reveal="area"
+            dashLength={4}
+            dashGap={2}
+            specks={0}
+            intro="type"
+            introDuration={1.4}
+            clickKick
+            guides={false}
+            fontFamily=""
+            letterSpacing={0.1}
+            accentColor="#ffffff"
+            reach={240}
+            softness={0.85}
+            lineStyle="solid"
+            strokeWidth={1}
+            speed={1}
+            bounce={0.4}
+            selection
+            labels={false}
+            color="#ffffff"
+            align="center"
+            draggable
+            sweep
+          />
         </div>
       </motion.div>
     </section>

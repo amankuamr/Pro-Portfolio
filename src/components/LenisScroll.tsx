@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, createContext, useContext } from "react";
+import { useEffect, useRef, useState, createContext, useContext } from "react";
 import Lenis from "lenis";
 
 interface LenisContextType {
@@ -12,15 +12,20 @@ const LenisContext = createContext<LenisContextType>({ lenis: null });
 export const useLenis = () => useContext(LenisContext);
 
 export default function LenisScroll({ children }: { children: React.ReactNode }) {
+  const [lenis, setLenis] = useState<Lenis | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
+  const isInitialized = useRef(false);
 
   useEffect(() => {
+    if (isInitialized.current) return;
+    isInitialized.current = true;
+
     if (!window.location.hash) {
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
     }
 
-    const lenis = new Lenis({
+    const lenisInstance = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
@@ -31,22 +36,23 @@ export default function LenisScroll({ children }: { children: React.ReactNode })
       infinite: false,
     });
 
-    lenisRef.current = lenis;
+    lenisRef.current = lenisInstance;
+    setLenis(lenisInstance);
 
     function raf(time: number) {
-      lenis.raf(time);
+      lenisInstance.raf(time);
       requestAnimationFrame(raf);
     }
 
     requestAnimationFrame(raf);
 
     return () => {
-      lenis.destroy();
+      lenisInstance.destroy();
     };
   }, []);
 
   return (
-    <LenisContext.Provider value={{ lenis: lenisRef.current }}>
+    <LenisContext.Provider value={{ lenis }}>
       {children}
     </LenisContext.Provider>
   );

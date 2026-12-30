@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import AccordionGallery from "@/components/AccordionGallery";
+import FlexCarousel from "@/components/FlexCarousel";
 import { CornerPlus } from "@/components/AboutSection";
 
 export default function PhotographySection() {
@@ -10,16 +10,14 @@ export default function PhotographySection() {
   const isBoxInView = useInView(boxRef, { amount: 0.2 });
 
   const items = [
-    { image: "https://picsum.photos/id/1015/900/1200", label: "Canyon", link: "#" },
-    { image: "https://picsum.photos/id/1018/900/1200", label: "Ridgeline", link: "#" },
-    { image: "https://picsum.photos/id/1039/900/1200", label: "Falls", link: "#" },
-    { image: "https://picsum.photos/id/1043/900/1200", label: "Harbour", link: "#" },
-    { image: "https://picsum.photos/id/1044/900/1200", label: "Skyline", link: "#" }
+    { src: "https://picsum.photos/id/1015/900/1200", alt: "A chrome sculpture", title: "Iridescence" },
+    { src: "https://picsum.photos/id/1018/900/1200", alt: "A figure on a white set", title: "White Room" },
+    { src: "https://picsum.photos/id/1039/900/1200", alt: "A clay bust in profile", title: "Clay Study", subtitle: "Studio 04" }
   ];
 
   return (
-    <section id="photography" className="relative w-full max-w-[820px] mx-auto px-6 pb-32">
-      <div className="relative z-10 pt-24 pb-10 px-6 w-full">
+    <section id="photography" className="relative w-full px-6 pb-32">
+      <div className="relative z-10 pt-24 pb-10 px-6 max-w-[820px] mx-auto w-full">
         <motion.h2
           style={{ color: "#FFFFFF" }}
           className="relative z-10 flex items-center justify-center w-full text-4xl font-light font-[Ephesis]"
@@ -47,25 +45,31 @@ export default function PhotographySection() {
         <CornerPlus className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
         <CornerPlus className="bottom-0 right-0 translate-x-1/2 translate-y-1/2" />
 
-        <AccordionGallery
+        <FlexCarousel
           items={items}
-          defaultIndex={2}
-          expandRatio={0.52}
-          trigger="hover"
-          accentColor="#ffffff"
-          overlayColor="#0b0b0c"
-          textColor="#ffffff"
-          grayscale
-          showLabels
-          duration={0.6}
-          ease="power3.out"
-          parallax={0.5}
-          tilt={8}
-          stagger={0.06}
-          height={460}
-          gap={10}
+          preset="liquid"
+          intro="rise"
+          cardHeight={0.5}
+          gap={12}
+          squeeze={0.2}
+          focusOnClick
+          captions
+          fit="natural"
           radius={0}
-          orientation="horizontal"
+          lensWidth={0.74}
+          lensHeight={1.18}
+          tilt={62}
+          roundness={1}
+          bend={0.34}
+          reach={0.38}
+          curl="twist"
+          dispersion={0.45}
+          liquid={0}
+          followCursor={false}
+          autoplay={false}
+          interval={4}
+          captureWheel
+          style={{ height: "560px" }}
         />
 
         <div className="mt-4 pt-1 flex items-center justify-between gap-4">

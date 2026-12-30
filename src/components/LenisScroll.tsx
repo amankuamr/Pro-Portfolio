@@ -1,9 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, createContext, useContext } from "react";
 import Lenis from "lenis";
 
-export default function LenisScroll() {
+interface LenisContextType {
+  lenis: Lenis | null;
+}
+
+const LenisContext = createContext<LenisContextType>({ lenis: null });
+
+export const useLenis = () => useContext(LenisContext);
+
+export default function LenisScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -37,5 +45,9 @@ export default function LenisScroll() {
     };
   }, []);
 
-  return null;
+  return (
+    <LenisContext.Provider value={{ lenis: lenisRef.current }}>
+      {children}
+    </LenisContext.Provider>
+  );
 }

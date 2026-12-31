@@ -44,7 +44,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center font-sans w-full">
-      <section className="relative flex flex-col items-center w-full min-h-screen overflow-hidden">
+      <section id="hero" className="relative flex flex-col items-center w-full min-h-screen overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}

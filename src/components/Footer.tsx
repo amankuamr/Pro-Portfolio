@@ -16,16 +16,6 @@ export default function Footer() {
         transition={{ type: "spring", stiffness: 120, damping: 22, mass: 1 }}
         className="fixed inset-0 z-50 bg-[#161618] border-t border-solid border-[#2E2E32] p-6 flex flex-col h-full"
       >
-        {/* Video background with low opacity - moves with footer */}
-        <video
-          src="/video_elements/Video by v2olin 1080p.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none z-0"
-          aria-hidden="true"
-        />
         <div className="max-w-[820px] mx-auto flex-shrink-0 flex flex-col h-full relative z-10">
           <div className="overflow-y-auto flex-1 pr-2 pb-20">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

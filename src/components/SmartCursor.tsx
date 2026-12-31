@@ -8,6 +8,8 @@ export default function SmartCursor() {
     const [activeCursor, setActiveCursor] = useState<"drawing" | "fluid">("drawing");
 
     useEffect(() => {
+        let observer: MutationObserver | null = null;
+
         const checkSection = () => {
             const hero = document.getElementById("hero");
             const projects = document.getElementById("projects");
@@ -31,6 +33,11 @@ export default function SmartCursor() {
                 }
             }
 
+            // If neither hero nor projects exist yet, default to drawing (hero is first section)
+            if (!hero && !projects) {
+                isInDrawingSection = true;
+            }
+
             setActiveCursor(isInDrawingSection ? "drawing" : "fluid");
         };
 
@@ -41,9 +48,16 @@ export default function SmartCursor() {
         window.addEventListener("scroll", checkSection, { passive: true });
         window.addEventListener("resize", checkSection, { passive: true });
 
+        // Watch for hero/projects elements being added to the DOM
+        observer = new MutationObserver(() => {
+            checkSection();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
         return () => {
             window.removeEventListener("scroll", checkSection);
             window.removeEventListener("resize", checkSection);
+            observer?.disconnect();
         };
     }, []);
 
